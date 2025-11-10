@@ -1,0 +1,78 @@
+import { StyleSheet, Platform, StatusBar } from 'react-native';
+export default StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    padding: 16,
+  },
+  section: {
+    borderWidth: 1,
+    borderColor: '#000',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 20,
+    backgroundColor: '#f9f9f9',
+    marginLeft: 8,
+    marginRight: 8,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 10,
+    marginLeft: 8,
+    marginRight: 8,
+  },
+  itemBox: {
+    backgroundColor: '#e6e6e6',
+    padding: 12,
+    borderRadius: 8,
+    marginVertical: 5,
+    marginLeft: 8,
+    marginRight: 8,
+  },
+  itemBoxRow: {
+    backgroundColor: '#e6e6e6',
+    padding: 12,
+    borderRadius: 8,
+    marginVertical: 5,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginLeft: 8,
+    marginRight: 8,
+  },
+  itemText: {
+    fontSize: 16,
+  },
+  backButton: {
+    marginTop: 10,
+    marginBottom: 10,
+    alignSelf: 'flex-start',
+    marginLeft: 8,
+    marginRight: 8,
+  },
+  heading: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginTop: 20,
+    marginBottom: 30,
+    textAlign: 'center',
+    color: '#222',
+  },
+  signOutButton: {
+  backgroundColor: '#000',
+  padding: 14,
+  borderRadius: 10,
+  alignItems: 'center',
+  marginTop: 70,
+  marginBottom: 50,
+  marginLeft: 100,
+  marginRight: 100,
+},
+signOutText: {
+  color: '#fff',
+  fontWeight: 'bold',
+  fontSize: 16,
+},
+
+});

@@ -1,0 +1,58 @@
+{
+  "expo": {
+    
+    "name": "my-app",
+    "slug": "travelvoyagr",
+    "owner": "himeshdevelopment",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "myapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyAbr7dBUV0srRae38yE-zRhPVd2DoGZzfA"
+        }
+      },
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.himeshdevelopment.myapp"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+       "API_BASE_URL": "https://eleven-socks-try.loca.lt",
+      "WEB_API_BASE_URL": "http://localhost:3000",
+      "router": {},
+      "eas": {
+        "projectId": "ca926e3f-bf1c-460b-8ebe-84bf8f77cbfd"
+      }
+    }
+  }
+}
