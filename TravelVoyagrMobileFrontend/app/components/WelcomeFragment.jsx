@@ -20,7 +20,7 @@ import { setGoogleSignup } from '../../redux/signupMethodSlice';
 import { setEmail, setFirstName, setLastName } from '../../redux/signupSlice';
 import { ScreenContext } from './App';
 import styles from './styleSheets/WelcomeFragmentStyles';
-import { useTheme } from './useTheme'; // ✅ Added
+import { useTheme } from './useTheme'; //  Added
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -29,7 +29,7 @@ export default function WelcomeFragment() {
   const dispatch = useDispatch();
   const [googleMode, setGoogleMode] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { isDarkTheme } = useTheme(); // ✅ detect dark mode
+  const { isDarkTheme } = useTheme(); // detect dark mode
 
   const backendBaseUrl = useSelector(selectBackendBaseUrl);
   const API_BASE_URL =
@@ -109,8 +109,8 @@ export default function WelcomeFragment() {
   const bgColor = isDarkTheme ? '#000' : '#fff';
   const textColor = isDarkTheme ? '#fff' : '#000';
   const subTextColor = isDarkTheme ? '#aaa' : '#666';
-  const buttonBg = isDarkTheme ? '#444' : '#e6e6e6'; // ✅ Light mode = light grey
-  const buttonText = isDarkTheme ? '#fff' : '#000';  // ✅ black text in light mode
+  const buttonBg = isDarkTheme ? '#444' : '#e6e6e6'; //  Light mode = light grey
+  const buttonText = isDarkTheme ? '#fff' : '#000';  //  black text in light mode
 
   if (loading) {
     return (

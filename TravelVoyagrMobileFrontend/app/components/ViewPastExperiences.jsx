@@ -1,16 +1,16 @@
 // /app/components/ViewUserPastExperiences.jsx
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { FlatList, Platform, Pressable, SafeAreaView, StatusBar, Text, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { selectBackendBaseUrl } from '../../redux/backendAddressSlice';
 import { ScreenContext } from './App';
 import styles from './styleSheets/ViewUserPastExperiencesStyles';
-import { useTheme } from './useTheme'; // 🔥 for theme detection
+import { useTheme } from './useTheme'; // for theme detection
 
 export default function ViewUserPastExperiences() {
   const { setScreen } = useContext(ScreenContext);
-  const { isDarkTheme } = useTheme(); // ✅ handle dark mode
+  const { isDarkTheme } = useTheme(); // handle dark mode
   const selectedProfile = useSelector((state) => state.selectedSearchUser);
 
   const [token, setToken] = useState(null);

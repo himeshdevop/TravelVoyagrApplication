@@ -220,7 +220,7 @@ const messages = [
 
 export default function GroupChat() {
   const [message, setMessage] = useState('');
-  const { theme } = useTheme(); // ✅ theme hook
+  const { theme } = useTheme(); //theme hook
 
   const renderMessage = ({ item }) => (
     <View style={[styles.messageContainer, { borderColor: theme.sectionBorder }]}>

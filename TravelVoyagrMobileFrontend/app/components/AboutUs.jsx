@@ -102,7 +102,7 @@ import { useTheme } from './useTheme';
 
 export default function AboutUs() {
   const { setScreen } = useContext(ScreenContext);
-  const { theme } = useTheme(); // ✅ FIXED destructuring
+  const { theme } = useTheme(); // FIXED destructuring
 
   return (
     <>

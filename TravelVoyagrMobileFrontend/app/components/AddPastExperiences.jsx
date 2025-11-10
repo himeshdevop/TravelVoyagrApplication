@@ -1,7 +1,7 @@
 // /app/components/AddPastExperiences.jsx
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import {
   FlatList,
   Platform,
@@ -41,7 +41,7 @@ export default function AddPastExperiences() {
     justifyContent: 'center',
   };
 
-  // 1️⃣ Load token and user
+  // Load token and user
   useEffect(() => {
     (async () => {
       const t = await AsyncStorage.getItem('sessionToken');
@@ -64,7 +64,7 @@ export default function AddPastExperiences() {
     })();
   }, []);
 
-  // 2️⃣ Fetch trip suggestions
+  //  Fetch trip suggestions
   useEffect(() => {
     if (!userId || query.length < 2) {
       setSuggestions([]);
@@ -86,7 +86,7 @@ export default function AddPastExperiences() {
     return () => clearTimeout(t);
   }, [query, userId, token]);
 
-  // 3️⃣ Save experience
+  // Save experience
   const handleSave = async () => {
     if (!selectedTrip?.trip_id || !experience.trim() || !token || !userId)
       return;

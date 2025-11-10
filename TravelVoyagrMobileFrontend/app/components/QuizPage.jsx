@@ -1,20 +1,19 @@
 // app/components/QuizPage.jsx
-import React, { useContext, useState, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useContext, useEffect, useState } from 'react';
 import {
-  Platform,
   ActivityIndicator,
+  Platform,
   ScrollView,
   Text,
   TouchableOpacity,
-  View,
-  Alert,
+  View
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Checkbox } from 'react-native-paper';
-import { ScreenContext } from './App';
-import styles from './styleSheets/QuizPageStyles';
 import { useSelector } from 'react-redux';
 import { selectBackendBaseUrl } from '../../redux/backendAddressSlice';
+import { ScreenContext } from './App';
+import styles from './styleSheets/QuizPageStyles';
 
 
 
@@ -62,11 +61,11 @@ export default function QuizPage() {
     setLoading(true);
     setError('');
     try {
-      // 1️⃣ Get session token
+      // 1Get session token
       const token = await AsyncStorage.getItem('sessionToken');
       if (!token) throw new Error('Not authenticated');
 
-      // 2️⃣ Lookup our user_id
+      // Lookup our user_id
       const meRes = await fetch(`${API_BASE_URL}/auth/me`, {
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -77,7 +76,7 @@ export default function QuizPage() {
       const userId = me.user_id;
       if (!userId) throw new Error('user_id not returned from /auth/me');
 
-      // 3️⃣ Build the response map { questionId: [optIdx,...], … }
+      // Build the response map { questionId: [optIdx,...], … }
       const responseMapping = {};
       quizQuestions.forEach(q => {
         // parse options
@@ -113,7 +112,7 @@ export default function QuizPage() {
       });
       console.log('QuizPage: responseMapping →', responseMapping);
 
-      // 4️⃣ Send to backend
+      //  Send to backend
       const res = await fetch(
   `${API_BASE_URL}/auth/quiz/response`,  // <-- include the `/auth` prefix
   {
@@ -128,7 +127,7 @@ export default function QuizPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to save quiz responses');
 
-      // 5️⃣ Navigate home
+      //  Navigate home
       setScreen('home');
     } catch (err) {
       console.error('QuizPage.handleNext error:', err);

@@ -650,10 +650,10 @@ import io from 'socket.io-client';
 import { selectBackendBaseUrl } from '../../redux/backendAddressSlice';
 import { ScreenContext } from './App';
 import styles from './styleSheets/TripChatStyles';
-import { useTheme } from './useTheme'; // ✅ added
+import { useTheme } from './useTheme'; // added
 
 export default function TripChat() {
-  const { theme } = useTheme(); // ✅ theme hook
+  const { theme } = useTheme(); // theme hook
   const insets = useSafeAreaInsets();
   const { setScreen } = useContext(ScreenContext);
 

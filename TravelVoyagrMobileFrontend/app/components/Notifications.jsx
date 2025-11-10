@@ -1,7 +1,7 @@
 // app/components/Notifications.jsx
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import {
   Platform,
   SafeAreaView,
@@ -28,7 +28,7 @@ export default function Notifications() {
   const backendBaseUrl = useSelector(selectBackendBaseUrl);
   const API = Platform.OS === 'web' ? 'http://localhost:3000' : backendBaseUrl;
 
-  // ✅ Added theme hook
+  // Added theme hook
   const { theme } = useTheme();
 
   useEffect(() => {
@@ -115,7 +115,7 @@ export default function Notifications() {
 
   return (
     <>
-      {/* ✅ Themed StatusBar and background */}
+      {/* Themed StatusBar and background */}
       <StatusBar
         barStyle={theme.isDark ? 'light-content' : 'dark-content'}
         backgroundColor={theme.background}

@@ -2,7 +2,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import React, { useContext, useEffect, useState } from 'react';
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
+import { useContext, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -19,8 +21,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { clearSelectedSearchUser } from '../../redux/selectedSearchUser';
 import { ScreenContext } from './App';
 import styles from './styleSheets/UserProfileStyles';
-import * as Print from 'expo-print';
-import * as Sharing from 'expo-sharing';
 
 
 
@@ -741,14 +741,14 @@ const handleDownloadCompatibilityReport = async () => {
       </html>
     `;
 
-    // ✅ Native (mobile)
+    // Native (mobile)
     if (Platform.OS !== 'web') {
       const { uri } = await Print.printToFileAsync({ html: htmlContent });
       await Sharing.shareAsync(uri);
       return;
     }
 
-    // ✅ Web (just like DetailedTrip)
+    // Web (just like DetailedTrip)
     const blob = new Blob([htmlContent], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
